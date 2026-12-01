@@ -27,6 +27,17 @@
 			"depNameTemplate": "node",
 			"datasourceTemplate": "node-version",
 			"versioningTemplate": "node"
+		},
+		{
+			"customType": "regex",
+			"description": "Update GitHub Actions workflow values annotated with a '# renovate: datasource=... depName=...' comment on the line above",
+			"managerFilePatterns": [
+				"/(^|/)\\.github/workflows/.*\\.ya?ml$/"
+			],
+			"matchStrings": [
+				"#\\s*renovate:\\s*datasource=(?<datasource>(?:[^d\\s]|d[^o\\s]|do[^c\\s]|doc[^k\\s]|dock[^e\\s]|docke[^r\\s]|docker\\S)\\S*)\\s+depName=(?<depName>\\S+)[^\\n]*\\n[^\\S\\n]*[\\w-]+:\\s*[\"']?(?<currentValue>[^\"'\\s]+)[\"']?"
+			],
+			"datasourceTemplate": "{{{datasource}}}"
 		}
 	],
 	"cargo": {
