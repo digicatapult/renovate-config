@@ -38,6 +38,19 @@
 				"#\\s*renovate:\\s*datasource=(?<datasource>(?:[^d\\s]|d[^o\\s]|do[^c\\s]|doc[^k\\s]|dock[^e\\s]|docke[^r\\s]|docker\\S)\\S*)\\s+depName=(?<depName>\\S+)[^\\n]*\\n[^\\S\\n]*[\\w-]+:\\s*[\"']?(?<currentValue>[^\"'\\s]+)[\"']?"
 			],
 			"datasourceTemplate": "{{{datasource}}}"
+		},
+		{
+			"customType": "regex",
+			"description": "Update python_version inputs in GitHub Actions workflows",
+			"managerFilePatterns": [
+				"/(^|/)\\.github/workflows/.*\\.ya?ml$/"
+			],
+			"matchStrings": [
+				"python_version:\\s*['\"]?(?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)"
+			],
+			"depNameTemplate": "python",
+			"datasourceTemplate": "python-version",
+			"versioningTemplate": "python"
 		}
 	],
 	"cargo": {
@@ -332,7 +345,9 @@
 				"dockerfile",
 				"docker-compose",
 				"github-actions",
-				"poetry"
+				"poetry",
+				"pyenv",
+				"custom.regex"
 			],
 			"matchDepNames": [
 				"/(?:^|/)python$/"

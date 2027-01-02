@@ -9,7 +9,9 @@
 		"docker-compose",
 		"github-actions",
 		"cargo",
-		"poetry"
+		"poetry",
+		"pyenv",
+		"custom.regex"
 	],
 	"poetry": {
 		"labels": [
